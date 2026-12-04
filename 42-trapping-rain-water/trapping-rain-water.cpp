@@ -2,22 +2,27 @@ class Solution {
 public:
     int trap(vector<int>& h) {
         int n = h.size();
-        vector<int>left(n);
-        vector<int>right(n);
-        left[0]=h[0];
-        for(int i = 1 ; i<n;i++){
-            left[i] = max(left[i-1],h[i]);
-       
-        }
-        right[n-1]= h[n-1];
-        for(int i=n-2 ;i>=0 ;i--){
-            right[i] = max(right[i+1],h[i]);
-            
-        }
         int ans = 0;
-        for(int i = 0 ; i<n;i++){
-            ans += min(left[i],right[i])-h[i];    
-        }
+        int l = 0;
+        int r = n-1;
+        int left = 0;
+        int right = 0;
+        while(l<r){
+            left = max(left,h[l]);
+            right= max(right,h[r]);
+            if(left<right){
+                ans+=left-h[l];
+                l++;
+            
+            }else{
+                ans+=right-h[r];
+                r--;
+            }
+        
+
+
+        }  
+        
         return ans;
         
     }
