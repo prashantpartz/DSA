@@ -1,22 +1,22 @@
 class Solution {
 public:
     int firstUniqChar(string s) {
-        int count[26] = {0};
-        int firstIndex[26];
-        fill(firstIndex, firstIndex + 26, -1);
-
-        for (int i = 0; i < s.size(); i++) {
-            int idx = s[i] - 'a';
-            if (firstIndex[idx] == -1) firstIndex[idx] = i;
-            count[idx]++;
-        }
-
-        int result = INT_MAX;
-        for (int i = 0; i < 26; i++) {
-            if (count[i] == 1 && firstIndex[i] < result) {
-                result = firstIndex[i];
+        unordered_map<char,int>mp;
+        queue<int>q;
+        int n = s.size();
+        for(int i = 0 ; i < n; i++){
+            if(mp.find(s[i])==mp.end()){
+                q.push(i);
             }
+            mp[s[i]]++;
+            }
+            while(q.size()>0&&mp[s[q.front()]]>1){
+                q.pop();
+            }
+        if(q.empty()){
+            return -1;
+        }else{
+            return q.front();
         }
-        return result == INT_MAX ? -1 : result;
     }
 };
