@@ -1,7 +1,6 @@
 class Solution {
 public:
     void sub(vector<vector<int>>&ans,vector<int>&subs,int i,vector<int>nums){
-        sort(nums.begin(),nums.end());
         if(i==nums.size()){
             ans.push_back(subs);
             return;
@@ -17,6 +16,7 @@ public:
 
     }
     vector<vector<int>> subsetsWithDup(vector<int>& nums) {
+        sort(nums.begin(),nums.end());
         vector<int>subs;
         vector<vector<int>>ans;
         sub(ans,subs,0,nums);
